@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111012">
+  <meta name="description" content="Browse Free Fire diamond packs in Ethiopian Birr, start a top-up request, and find your orders with KibritFF.">
+  <title>KibritFF | Free Fire Top-Ups in Ethiopia</title>
+  <link rel="icon" href="assets/kibrit-emblem.webp" type="image/webp">
+  <link rel="preload" href="assets/barlow-condensed-black-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="store.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-gem" viewBox="0 0 24 24"><path d="M2 9l4-5h12l4 5-10 11L2 9Zm0 0h20M9 4l-2 5 5 11 5-11-2-5"/></symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20v-1.5a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5V20"/></symbol>
+    <symbol id="icon-wallet" viewBox="0 0 24 24"><path d="M20 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6m19 6h-5a2 2 0 0 0 0 4h5"/></symbol>
+    <symbol id="icon-track" viewBox="0 0 24 24"><path d="M8 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M8 12h8m-8 4h5"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="home">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" aria-label="KibritFF home">
+        <img src="assets/kibrit-emblem.webp" width="49" height="49" alt="">
+        <span>KIBRIT<span class="brand-accent">FF</span><small>ETHIOPIA TOP-UP</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#diamonds">Diamonds</a>
+        <a href="#passes">Level Up Pass</a>
+        <a href="#orders">Track Order</a>
+      </nav>
+      <a class="button button-primary header-action" href="#checkout">Top up now <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <picture class="hero-image">
+        <source media="(max-width: 600px)" srcset="assets/hero-mobile.webp">
+        <img src="assets/hero.webp" width="1344" height="756" fetchpriority="high" alt="">
+      </picture>
+      <div class="wrap hero-inner">
+        <div class="hero-content">
+          <p class="eyebrow">Free Fire <span></span> Ethiopia</p>
+          <h1 id="hero-heading">POWER UP.<br><em>PLAY HARDER.</em></h1>
+          <p class="hero-description">Your home for Free Fire top-ups in Ethiopia. Grab a diamond pack and get ready for your next drop.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#diamonds"><svg class="icon" aria-hidden="true"><use href="#icon-gem"/></svg> Browse diamonds</a>
+            <a class="button button-outline" href="#orders">Track an order <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-edge" aria-hidden="true"></div>
+    </section>
+
+    <div class="quick-guide">
+      <ul class="wrap guide-list">
+        <li><svg class="icon" aria-hidden="true"><use href="#icon-user"/></svg><span><strong>Player UID top-up</strong><small>Use your Free Fire UID</small></span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#icon-wallet"/></svg><span><strong>Ethiopian Birr</strong><small>All prices in ETB</small></span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#icon-track"/></svg><span><strong>Order tracking</strong><small>Find your request by order ID</small></span></li>
+      </ul>
+    </div>
+
+    <section id="diamonds" class="catalog wrap" aria-labelledby="catalog-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Diamond shop</p>
+          <h2 id="catalog-heading">FREE FIRE DIAMONDS</h2>
+        </div>
+        <p>Choose a pack to start your top-up.</p>
+      </div>
+      <div class="package-grid" id="package-grid"></div>
+      <noscript><p>Enable JavaScript to browse diamond packs and create a top-up request.</p></noscript>
+      <template id="package-template">
+        <article class="package">
+          <div class="package-art">
+            <img src="assets/diamonds.webp" width="400" height="320" alt="">
+          </div>
+          <div class="package-info">
+            <p class="package-tier"></p>
+            <h3 class="package-name"></h3>
+            <div class="package-bottom">
+              <p class="package-price"></p>
+              <button class="button package-button" type="button">Select pack <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            </div>
+          </div>
+        </article>
+      </template>
+    </section>
+
+    <section id="passes" class="wrap pass-section" aria-labelledby="pass-heading">
+      <div class="pass-banner">
+        <img src="assets/level-up.webp" width="1200" height="675" loading="lazy" alt="">
+        <div class="pass-content">
+          <p class="eyebrow">Free Fire rewards</p>
+          <h2 id="pass-heading">LEVEL UP PASS</h2>
+          <p class="pass-status"><span aria-hidden="true"></span> Pricing coming soon</p>
+          <p>Diamond packs are available to browse while the pass is being prepared.</p>
+          <a class="button button-outline" href="#diamonds">Explore diamond packs <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="checkout" class="wrap order-section" aria-labelledby="checkout-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Top-up request</p>
+          <h2 id="checkout-heading" tabindex="-1">CHECKOUT</h2>
+        </div>
+        <p>Enter your Player UID and review your pack.</p>
+      </div>
+      <div class="checkout-grid">
+        <form class="panel" id="checkout-form" novalidate>
+          <h3><svg class="icon" aria-hidden="true"><use href="#icon-user"/></svg> Player details</h3>
+          <div class="field">
+            <label for="uid">Free Fire Player UID</label>
+            <input id="uid" inputmode="numeric" maxlength="15" placeholder="Enter your Player UID" aria-describedby="uid-help checkout-error" required>
+            <small class="field-hint" id="uid-help">Find this number in your Free Fire profile.</small>
+          </div>
+          <div class="field">
+            <label for="chosen">Diamond pack</label>
+            <div class="pack-field">
+              <input id="chosen" readonly placeholder="Choose a diamond pack">
+              <a href="#diamonds" id="choose-pack-link">Choose pack</a>
+            </div>
+          </div>
+          <fieldset class="field">
+            <legend>Payment preference</legend>
+            <div class="methods">
+              <label><input type="radio" name="method" value="Telebirr" checked><span>Telebirr</span></label>
+              <label><input type="radio" name="method" value="CBE"><span>CBE</span></label>
+              <label><input type="radio" name="method" value="M-PESA"><span>M-PESA</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="phone">Phone number <span class="optional">Optional</span></label>
+            <input id="phone" type="tel" autocomplete="tel" placeholder="09XX XXX XXX">
+          </div>
+          <p class="form-error" id="checkout-error" role="alert" hidden></p>
+          <button class="button button-primary form-button" type="submit">Save top-up request <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+        </form>
+
+        <aside class="panel summary-panel" aria-labelledby="summary-heading">
+          <h3 id="summary-heading"><svg class="icon" aria-hidden="true"><use href="#icon-track"/></svg> Order summary</h3>
+          <dl class="summary">
+            <div><dt>Selected pack</dt><dd id="sum-item">Choose a pack</dd></div>
+            <div><dt>Payment preference</dt><dd id="sum-method">Telebirr</dd></div>
+            <div class="total"><dt>Total</dt><dd id="sum-price">0 ETB</dd></div>
+          </dl>
+          <div class="checkout-notice">
+            <svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg>
+            <div><strong>Demo checkout</strong><p>Requests are saved in this browser. Live payments and diamond delivery are unavailable.</p></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="orders" class="wrap order-section tracker" aria-labelledby="orders-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Order center</p>
+          <h2 id="orders-heading" tabindex="-1">TRACK YOUR ORDER</h2>
+        </div>
+        <p>Look up requests saved in this browser.</p>
+      </div>
+      <div class="checkout-grid">
+        <form class="panel" id="tracking-form">
+          <h3><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg> Find a request</h3>
+          <div class="field tracking-field">
+            <label for="track-id">Order ID</label>
+            <input id="track-id" placeholder="e.g. DTU-ABC123" autocomplete="off" spellcheck="false" required>
+          </div>
+          <button class="button button-primary form-button" type="submit">Find order <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+          <div class="track-result" id="track-result" role="status" aria-live="polite"></div>
+        </form>
+        <div class="panel">
+          <h3><svg class="icon" aria-hidden="true"><use href="#icon-track"/></svg> Recent requests</h3>
+          <p class="empty-text" id="empty-orders">Saved requests appear here.</p>
+          <ul class="recent-list" id="recent-orders"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#home" aria-label="KibritFF home">
+        <img src="assets/kibrit-emblem.webp" width="49" height="49" loading="lazy" alt="">
+        <span>KIBRIT<span class="brand-accent">FF</span><small>ETHIOPIA TOP-UP</small></span>
+      </a>
+      <nav aria-label="Footer navigation">
+        <a href="#diamonds">Diamonds</a>
+        <a href="#checkout">Checkout</a>
+        <a href="#orders">Track order</a>
+      </nav>
+      <small>© 2026 KibritFF</small>
+    </div>
+  </footer>
+</body>
+</html>
